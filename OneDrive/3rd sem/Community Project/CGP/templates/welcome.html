@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block title %}Welcome | Career Guidance & Information Portal{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5 text-white" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #06B6D4 100%);">
+    <div class="container py-md-5 text-center">
+        <span class="login-glass-pill px-3 py-2 small d-inline-block mb-4">
+            <i class="fa-solid fa-bolt me-1 text-warning"></i> Automated Exam & Scholarship Tracking
+        </span>
+        <h1 class="display-4 fw-bold mb-3 mx-auto" style="max-width: 820px;">
+            Welcome to Career Guidance &amp; Information Portal
+        </h1>
+        <p class="lead opacity-75 mb-4 mx-auto" style="max-width: 680px;">
+            Your ultimate destination for entrance exam alerts, course details, scholarships, placement statistics, and personalized career roadmaps.
+        </p>
+        <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+            <a class="btn btn-light btn-lg rounded-pill px-5 fw-semibold text-primary shadow" href="{{ url_for('login') }}" role="button">
+                Login to Get Started <i class="fa-solid fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Highlights Section -->
+<section class="container py-5">
+    <div class="text-center mb-4">
+        <h3 class="fw-bold text-dark">Everything You Need in One Place</h3>
+        <p class="text-muted">Explore five dedicated modules built to guide students from 10th standard to their dream career.</p>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="modern-card p-4 h-100 text-center">
+                <div class="rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+                <h5 class="fw-bold">Exam Notifications</h5>
+                <p class="text-muted small mb-0">Live tracker for Government, Private, Aptitude, and Recruitment exams with deadlines.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="modern-card p-4 h-100 text-center">
+                <div class="rounded-circle bg-success-subtle text-success d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h5 class="fw-bold">Course Information</h5>
+                <p class="text-muted small mb-0">Stream-wise guide covering Medical, Engineering, CS, Commerce, Law, and Creative paths.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="modern-card p-4 h-100 text-center">
+                <div class="rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem; background: #F3E8FF; color: #7C3AED;">
+                    <i class="fa-solid fa-award"></i>
+                </div>
+                <h5 class="fw-bold">Scholarship Alerts</h5>
+                <p class="text-muted small mb-0">Stay updated on upcoming Government and Private scholarships before deadlines close.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="modern-card p-4 h-100 text-center">
+                <div class="rounded-circle bg-warning-subtle text-warning-emphasis d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h5 class="fw-bold">Placement Insights</h5>
+                <p class="text-muted small mb-0">Compare indicative salary packages by college tier and engineering branch across India.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="modern-card p-4 h-100 text-center">
+                <div class="rounded-circle bg-info-subtle text-info-emphasis d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; font-size: 1.5rem;">
+                    <i class="fa-solid fa-route"></i>
+                </div>
+                <h5 class="fw-bold">Career Guidance</h5>
+                <p class="text-muted small mb-0">Personalized roadmap advisor tailored to your current stage and areas of interest.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+:root {
+  --cgp-navy: #0F172A;
+  --cgp-royal: #2563EB;
+  --cgp-cyan: #06B6D4;
+  --cgp-bg: #F1F5F9;
+  --cgp-border: #E2E8F0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cgp-bg);
+  color: #1E293B;
+}
+
+/* ---------- NAVBAR ---------- */
+.cgp-navbar {
+  background-color: var(--cgp-navy);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.15);
+}
+.cgp-navbar .nav-link {
+  color: #CBD5E1;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+.cgp-navbar .nav-link:hover,
+.cgp-navbar .nav-link.active {
+  color: #FFFFFF;
+}
+
+/* ---------- 1. SPLIT-SCREEN LOGIN ---------- */
+.login-wrapper {
+  min-height: 100vh;
+}
+.login-brand-panel {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #06B6D4 100%);
+  color: #FFFFFF;
+}
+.login-glass-pill {
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+}
+
+/* ---------- 2. DASHBOARD COLOURFUL STAT CARDS ---------- */
+.stat-card {
+  border: none;
+  border-radius: 16px;
+  color: #FFFFFF;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 28px -8px rgba(15, 23, 42, 0.22);
+}
+.bg-grad-blue    { background: linear-gradient(135deg, #2563EB, #3B82F6); }
+.bg-grad-purple  { background: linear-gradient(135deg, #7C3AED, #A855F7); }
+.bg-grad-emerald { background: linear-gradient(135deg, #059669, #10B981); }
+.bg-grad-amber   { background: linear-gradient(135deg, #D97706, #F59E0B); }
+.stat-icon {
+  width: 52px;
+  height: 52px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+/* ---------- 3. EXAM TRACKER TABLE ---------- */
+.exam-table-card {
+  border: 1px solid var(--cgp-border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #FFFFFF;
+}
+.exam-table thead th {
+  background: var(--cgp-navy);
+  color: #FFFFFF;
+  font-weight: 500;
+  border: none;
+  padding: 14px 16px;
+}
+.exam-table tbody tr:hover {
+  background-color: #EFF6FF;
+}
+
+/* ---------- 4, 5, 6. MODERN CARDS (Courses, Scholarships, Jobs) ---------- */
+.modern-card {
+  background: #FFFFFF;
+  border: 1px solid var(--cgp-border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.modern-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cgp-royal);
+  box-shadow: 0 12px 24px -8px rgba(37, 99, 235, 0.16);
+}
+.course-img {
+  height: 170px;
+  object-fit: cover;
+  width: 100%;
+}
+.company-logo-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  border: 1px solid var(--cgp-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  padding: 6px;
+  object-fit: contain;
+}
+.deadline-pill {
+  background: #FEF2F2;
+  color: #DC2626;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: 5px 12px;
+  white-space: nowrap;
+}
+
+/* ---------- 7. CAREER GUIDANCE ROADMAP ---------- */
+.roadmap-timeline {
+  position: relative;
+  padding-left: 36px;
+}
+.roadmap-timeline::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  background: linear-gradient(180deg, #2563EB, #06B6D4);
+  border-radius: 4px;
+}
+.roadmap-step {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+.roadmap-dot {
+  position: absolute;
+  left: -32px;
+  top: 18px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #2563EB;
+  border: 4px solid #DBEAFE;
+}
