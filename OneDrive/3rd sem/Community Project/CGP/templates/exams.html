@@ -11,7 +11,7 @@
                     <i class="fa-solid fa-bolt me-1 text-warning"></i> Automated Sync
                 </span>
                 <h2 class="fw-bold mb-1">Live Exam & Recruitment Tracker</h2>
-                <p class="opacity-75 mb-0">Synced from official Government, Private, Aptitude, and Recruitment portals.</p>
+                <p class="opacity-75 mb-0">Synced from official Recruitment, Engineering, and Defence portals.</p>
             </div>
             <div class="d-flex flex-wrap align-items-center gap-2">
                 <div class="input-group" style="width: 240px;">
@@ -27,7 +27,7 @@
         </div>
     </div>
 
-    <!-- Modern Pill Navigation Tabs -->
+    <!-- Modern Pill Navigation Tabs (Matching Actual DB Categories) -->
     <ul class="nav nav-pills flex-nowrap overflow-auto pb-2 mb-4 gap-2" id="examTabs" role="tablist">
         <li class="nav-item" role="presentation">
             <button class="nav-link active rounded-pill text-nowrap fw-medium px-3" data-bs-toggle="tab" data-bs-target="#all" type="button" role="tab">
@@ -35,30 +35,25 @@
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#govt" type="button" role="tab">
-                <i class="fa-solid fa-landmark me-1"></i> Government
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#private" type="button" role="tab">
-                <i class="fa-solid fa-building-columns me-1"></i> Private
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
-            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#aptitude" type="button" role="tab">
-                <i class="fa-solid fa-brain me-1"></i> Aptitude
-            </button>
-        </li>
-        <li class="nav-item" role="presentation">
             <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#recruitment" type="button" role="tab">
                 <i class="fa-solid fa-briefcase me-1"></i> Recruitment
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#engineering" type="button" role="tab">
+                <i class="fa-solid fa-gears me-1"></i> Engineering
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#defence" type="button" role="tab">
+                <i class="fa-solid fa-shield-halved me-1"></i> Defence
             </button>
         </li>
     </ul>
 
     <!-- Tab Content -->
     <div class="tab-content" id="examTabContent">
-        {% for tab_id, cat_name in [('all', 'ALL'), ('govt', 'Government'), ('private', 'Private'), ('aptitude', 'Aptitude'), ('recruitment', 'Recruitment')] %}
+        {% for tab_id, cat_name in [('all', 'ALL'), ('recruitment', 'Recruitment'), ('engineering', 'Engineering'), ('defence', 'Defence')] %}
         <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ tab_id }}" role="tabpanel">
             <div class="exam-table-card shadow-sm">
                 <div class="table-responsive">
@@ -75,26 +70,17 @@
                             {% set ns = namespace(has_rows=false) %}
                             {% for exam in exams %}
                                 {% set cat_val = (exam.category or '')|trim|lower %}
-                                {% set is_match = (
-                                    cat_name == 'ALL' or
-                                    (cat_name == 'Government' and ('gov' in cat_val)) or
-                                    (cat_name == 'Private' and ('priv' in cat_val)) or
-                                    (cat_name == 'Aptitude' and ('apt' in cat_val)) or
-                                    (cat_name == 'Recruitment' and ('rec' in cat_val))
-                                ) %}
-                                {% if is_match %}
+                                {% if cat_name == 'ALL' or cat_name|lower == cat_val %}
                                     {% set ns.has_rows = true %}
                                     <tr>
                                         <td class="fw-semibold">{{ exam.name }}</td>
                                         <td>
-                                            {% if 'gov' in cat_val %}
-                                                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ exam.category }}</span>
-                                            {% elif 'priv' in cat_val %}
-                                                <span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">{{ exam.category }}</span>
-                                            {% elif 'apt' in cat_val %}
-                                                <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">{{ exam.category }}</span>
-                                            {% elif 'rec' in cat_val %}
+                                            {% if 'rec' in cat_val %}
                                                 <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">{{ exam.category }}</span>
+                                            {% elif 'eng' in cat_val %}
+                                                <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ exam.category }}</span>
+                                            {% elif 'def' in cat_val %}
+                                                <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">{{ exam.category }}</span>
                                             {% else %}
                                                 <span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-3 py-2">{{ exam.category }}</span>
                                             {% endif %}
