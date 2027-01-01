@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Login | Career Guidance Portal{% endblock %}
+{% block content %}
+<div class="container-fluid p-0">
+    <div class="row g-0 login-wrapper">
+        <!-- Left Branding Panel -->
+        <div class="col-lg-6 d-none d-lg-flex flex-column justify-content-between p-5 login-brand-panel">
+            <div>
+                <h3 class="fw-bold mb-0">
+                    <i class="fa-solid fa-graduation-cap text-info me-2"></i>CareerPortal
+                </h3>
+            </div>
+            <div class="my-auto py-5">
+                <span class="login-glass-pill px-3 py-1 small mb-3 d-inline-block">
+                    <i class="fa-solid fa-bolt me-1 text-warning"></i> Automated 12-Hr Updates
+                </span>
+                <h1 class="display-5 fw-bold mb-3">Your Academic & Career Journey, Simplified.</h1>
+                <p class="opacity-75 fs-5 mb-4">
+                    Track KEA, NTA, SSC & COMEDK exams, discover scholarships, explore 8+ course streams, and plan every stage from 10th to your dream job.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="login-glass-pill px-3 py-2 small"><i class="fa-solid fa-calendar-check me-1"></i> Exam Tracker</span>
+                    <span class="login-glass-pill px-3 py-2 small"><i class="fa-solid fa-award me-1"></i> Scholarships</span>
+                    <span class="login-glass-pill px-3 py-2 small"><i class="fa-solid fa-route me-1"></i> Career Roadmaps</span>
+                </div>
+            </div>
+            <div class="small opacity-75">Career Guidance & Information Portal</div>
+        </div>
+
+        <!-- Right Form Panel -->
+        <div class="col-lg-6 d-flex align-items-center justify-content-center p-4 bg-white">
+            <div class="w-100" style="max-width: 420px;">
+                <div class="text-center text-lg-start mb-4">
+                    <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2 mb-2">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Student Access
+                    </span>
+                    <h2 class="fw-bold mb-1">Portal Login</h2>
+                    <p class="text-muted mb-0">Enter your name or student ID to access your dashboard.</p>
+                </div>
+
+                <form method="POST">
+                    <div class="mb-4">
+                        <label class="form-label fw-semibold">Enter Your Name / Student ID</label>
+                        <div class="input-group input-group-lg">
+                            <span class="input-group-text bg-light border-end-0">
+                                <i class="fa-regular fa-user text-muted"></i>
+                            </span>
+                            <input type="text" name="username" class="form-control border-start-0 bg-light" required placeholder="e.g., John Doe">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-semibold shadow-sm py-3">
+                        Login <i class="fa-solid fa-arrow-right ms-1"></i>
+                    </button>
+                </form>
+
+                <p class="text-center text-muted small mt-4 mb-0">
+                    <i class="fa-solid fa-circle-info me-1"></i> No password needed—just enter your name or ID to start exploring.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
