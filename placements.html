@@ -1,0 +1,234 @@
+{% extends "base.html" %}
+{% block title %}Placements | Career Guidance Portal{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+    <!-- Gradient Hero Banner -->
+    <div class="rounded-4 p-4 p-md-5 mb-4 text-white shadow-sm" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #06B6D4 100%);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-2 mb-2">
+                    <i class="fa-solid fa-chart-line me-1 text-warning"></i> All-India Indicative Data
+                </span>
+                <h2 class="fw-bold mb-1">Placement Information & Statistics</h2>
+                <p class="opacity-75 mb-0">Explore indicative placement packages by college category and branch-wise comparisons across India.</p>
+            </div>
+            <div style="min-width: 250px;">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-0 rounded-start-pill ps-3">
+                        <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                    </span>
+                    <input type="text" id="placementSearch" class="form-control border-0 rounded-end-pill py-2" placeholder="Search branch or college..." onkeyup="filterPlacementTables()">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Pill Tabs -->
+    <ul class="nav nav-pills flex-nowrap overflow-auto pb-2 mb-4 gap-2" id="placementTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill text-nowrap fw-medium px-4" data-bs-toggle="tab" data-bs-target="#collegeTab" type="button" role="tab">
+                <i class="fa-solid fa-building-columns me-1"></i> 1. By College Category
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill text-nowrap fw-medium px-4 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#branchTab" type="button" role="tab">
+                <i class="fa-solid fa-code-branch me-1"></i> 2. By Engineering Branch
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="placementTabContent">
+
+        <!-- Section 1: Placement Packages by College Category -->
+        <div class="tab-pane fade show active" id="collegeTab" role="tabpanel">
+            <div class="exam-table-card shadow-sm p-4">
+                <h4 class="fw-bold text-primary mb-1"><i class="fa-solid fa-building-columns me-2"></i>1. Placement packages by college category</h4>
+                <p class="small text-muted mb-3">Indicative annual CTC ranges in LPA for comparing colleges during admission planning. Not official averages calculated across every college in India; actual results vary by campus and graduating batch.</p>
+                
+                <div class="table-responsive rounded-3 overflow-hidden border">
+                    <table class="table exam-table align-middle mb-0 placement-filter-table">
+                        <thead>
+                            <tr>
+                                <th>College category</th>
+                                <th>Typical average package</th>
+                                <th>Exceptional highest offers</th>
+                                <th>Lower-end offers (placed students)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold">Top IITs</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹15–30 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹60 LPA–₹2 Cr+</span></td>
+                                <td class="text-muted">₹5–10 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Other IITs</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹10–22 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹40 LPA–₹1 Cr+</span></td>
+                                <td class="text-muted">₹4–8 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Top NITs</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹10–22 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹40 LPA–₹1 Cr+</span></td>
+                                <td class="text-muted">₹4–8 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Other NITs</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹7–15 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹25–60 LPA</span></td>
+                                <td class="text-muted">₹3–6 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Top IIITs</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹12–30 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹40 LPA–₹1.5 Cr+</span></td>
+                                <td class="text-muted">₹4–9 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Other IIITs</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹6–15 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹20–60 LPA</span></td>
+                                <td class="text-muted">₹3–6 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Tier 1 private colleges</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹8–20 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹30 LPA–₹1 Cr+</span></td>
+                                <td class="text-muted">₹3–7 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Tier 2 private colleges</td>
+                                <td><span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">₹4–10 LPA</span></td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹15–40 LPA</span></td>
+                                <td class="text-muted">₹2–4.5 LPA</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Other regional colleges</td>
+                                <td><span class="badge bg-secondary-subtle text-secondary-emphasis rounded-pill px-3 py-2">₹3–6 LPA</span></td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹8–20 LPA</span></td>
+                                <td class="text-muted">₹1.8–3 LPA</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Branch-wise Placement Comparison -->
+        <div class="tab-pane fade" id="branchTab" role="tabpanel">
+            <div class="exam-table-card shadow-sm p-4">
+                <h4 class="fw-bold text-primary mb-1"><i class="fa-solid fa-code-branch me-2"></i>2. Branch-wise placement comparison across India</h4>
+                <p class="small text-muted mb-3">Broad expectations for the different college categories above. Lower-tier college figures depend heavily on local recruiters, eligibility rules, and placement participation.</p>
+                
+                <div class="table-responsive rounded-3 overflow-hidden border">
+                    <table class="table exam-table align-middle mb-0 placement-filter-table">
+                        <thead>
+                            <tr>
+                                <th>Engineering branch</th>
+                                <th>Top IITs / IIITs / NITs</th>
+                                <th>Other NITs / Tier 1</th>
+                                <th>Tier 2 average</th>
+                                <th>Common career paths</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="fw-semibold">CSE / IT</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹15–30 LPA</span></td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹8–18 LPA</span></td>
+                                <td class="text-muted">₹4–9 LPA</td>
+                                <td>Software, cloud, cybersecurity</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">AI / ML / Data Science</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹15–30 LPA</span></td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹8–18 LPA</span></td>
+                                <td class="text-muted">₹4–9 LPA</td>
+                                <td>AI engineer, data analyst, ML engineer</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Mathematics & Computing</td>
+                                <td><span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">₹18–35 LPA</span></td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹10–22 LPA</span></td>
+                                <td class="text-muted">₹5–10 LPA</td>
+                                <td>Quant, software, data science</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">ECE</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹12–25 LPA</span></td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹7–15 LPA</span></td>
+                                <td class="text-muted">₹3.5–8 LPA</td>
+                                <td>VLSI, embedded systems, telecom</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Electrical / EEE</td>
+                                <td><span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">₹10–22 LPA</span></td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹6–13 LPA</span></td>
+                                <td class="text-muted">₹3–7 LPA</td>
+                                <td>Power, electronics, automation</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Mechanical</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹8–18 LPA</span></td>
+                                <td><span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">₹5–11 LPA</span></td>
+                                <td class="text-muted">₹3–6 LPA</td>
+                                <td>Manufacturing, design, automotive</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Chemical</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹8–18 LPA</span></td>
+                                <td><span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">₹5–11 LPA</span></td>
+                                <td class="text-muted">₹3–6 LPA</td>
+                                <td>Process, energy, manufacturing</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Civil</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹7–16 LPA</span></td>
+                                <td><span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">₹4.5–10 LPA</span></td>
+                                <td class="text-muted">₹2.5–5.5 LPA</td>
+                                <td>Construction, infrastructure, consulting</td>
+                            </tr>
+                            <tr>
+                                <td class="fw-semibold">Biotechnology</td>
+                                <td><span class="badge bg-info-subtle text-info-emphasis rounded-pill px-3 py-2">₹7–16 LPA</span></td>
+                                <td><span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">₹4–9 LPA</span></td>
+                                <td class="text-muted">₹2.5–5.5 LPA</td>
+                                <td>Biotech, pharma, research</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<script>
+document.querySelectorAll('#placementTabs button').forEach(btn => {
+    btn.addEventListener('shown.bs.tab', () => {
+        document.querySelectorAll('#placementTabs button').forEach(b => {
+            b.classList.add('bg-white', 'border', 'text-dark');
+        });
+        btn.classList.remove('bg-white', 'border', 'text-dark');
+    });
+});
+
+function filterPlacementTables() {
+    const query = document.getElementById('placementSearch').value.toLowerCase();
+    document.querySelectorAll('.placement-filter-table tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}

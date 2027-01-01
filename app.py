@@ -549,12 +549,10 @@ def exams():
     all_exams = Exam.query.all()
     return render_template('exams.html', exams=all_exams)
 
-
 @app.route('/sync-now')
 def sync_now():
-    threading.Thread(target=safe_run_exam_sync, daemon=True).start()
+    safe_run_exam_sync()
     return redirect(url_for('exams'))
-
 
 @app.route('/scholarships')
 def scholarships():
@@ -562,11 +560,11 @@ def scholarships():
     all_scholarships = Scholarship.query.all()
     return render_template('scholarships.html', scholarships=all_scholarships)
 
-
 @app.route('/sync-scholarships')
 def sync_scholarships():
-    threading.Thread(target=safe_run_scholarship_sync, daemon=True).start()
+    safe_run_scholarship_sync()
     return redirect(url_for('scholarships'))
+
 
 
 @app.route('/courses')

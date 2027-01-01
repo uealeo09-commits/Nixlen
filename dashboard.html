@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Career Guidance Portal{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+    <!-- Gradient Welcome Banner -->
+    <div class="rounded-4 p-4 p-md-5 mb-4 text-white shadow-sm" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #06B6D4 100%);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-2 mb-2">
+                    <i class="fa-solid fa-sparkles me-1 text-warning"></i> Student Dashboard
+                </span>
+                <h2 class="fw-bold mb-1">Welcome, {{ username }}! 👋</h2>
+                <p class="opacity-75 mb-0">Select a module below to explore exams, courses, scholarships, placements, and career roadmaps.</p>
+            </div>
+            <span class="badge bg-white bg-opacity-10 border border-light border-opacity-25 rounded-pill px-3 py-2">
+                <i class="fa-solid fa-rotate me-1 text-info"></i> Live Portal
+            </span>
+        </div>
+    </div>
+
+    <!-- Colourful Module Cards -->
+    <div class="row g-4 justify-content-center">
+        
+        <!-- Option 1: Exam Notifications -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('exams') }}" class="text-decoration-none">
+                <div class="card stat-card bg-grad-blue p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <span class="badge bg-white bg-opacity-25 rounded-pill">Live Alerts</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Exam Notifications</h5>
+                    <p class="small opacity-75 mb-4">Track upcoming entrance exams and application deadlines.</p>
+                    <div class="mt-auto">
+                        <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3 text-primary">
+                            Proceed <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Option 2: Course Information -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('courses') }}" class="text-decoration-none">
+                <div class="card stat-card bg-grad-emerald p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <span class="badge bg-white bg-opacity-25 rounded-pill">8 Streams</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Course Information</h5>
+                    <p class="small opacity-75 mb-4">Explore top courses, entrance routes, and study paths.</p>
+                    <div class="mt-auto">
+                        <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3 text-success">
+                            Proceed <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Option 3: Scholarship Alerts -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('scholarships') }}" class="text-decoration-none">
+                <div class="card stat-card bg-grad-purple p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="badge bg-white bg-opacity-25 rounded-pill">Funding</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Scholarship Alerts</h5>
+                    <p class="small opacity-75 mb-4">Stay updated on government & private funding deadlines.</p>
+                    <div class="mt-auto">
+                        <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3" style="color: #7C3AED;">
+                            Proceed <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Option 4: Placement Information -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('placements') }}" class="text-decoration-none">
+                <div class="card stat-card bg-grad-amber p-4 h-100">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-briefcase"></i>
+                        </div>
+                        <span class="badge bg-white bg-opacity-25 rounded-pill">Careers</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Placement Information</h5>
+                    <p class="small opacity-75 mb-4">Check recruiter lists, packages, and interview tips.</p>
+                    <div class="mt-auto">
+                        <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3 text-warning-emphasis">
+                            Proceed <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+        
+        <!-- Option 5: Career Guidance -->
+        <div class="col-12 col-md-6 col-lg-4">
+            <a href="{{ url_for('guidance') }}" class="text-decoration-none">
+                <div class="card stat-card p-4 h-100" style="background: linear-gradient(135deg, #0F172A, #0891B2);">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-route"></i>
+                        </div>
+                        <span class="badge bg-white bg-opacity-25 rounded-pill">Roadmaps</span>
+                    </div>
+                    <h5 class="fw-bold mb-2">Career Guidance</h5>
+                    <p class="small opacity-75 mb-4">Get step-by-step roadmaps from 10th to your dream job.</p>
+                    <div class="mt-auto">
+                        <span class="btn btn-light btn-sm rounded-pill fw-semibold px-3 text-dark">
+                            Proceed <i class="fa-solid fa-arrow-right ms-1"></i>
+                        </span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,294 @@
+{% extends "base.html" %}
+{% block title %}Career Guidance | Career Guidance Portal{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+    <!-- Gradient Hero Banner -->
+    <div class="rounded-4 p-4 p-md-5 mb-4 text-white shadow-sm" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #06B6D4 100%);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-2 mb-2">
+                    <i class="fa-solid fa-route me-1 text-warning"></i> Personalized Pathway Advisor
+                </span>
+                <h2 class="fw-bold mb-1">Smart Career Guidance & Roadmap</h2>
+                <p class="opacity-75 mb-0">Tell us where you are in your journey and select your interests to unlock 10–15 tailored pathways.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Visual Roadmap Progress Strip -->
+    <div class="modern-card p-3 p-md-4 mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 text-center">
+            <div class="flex-fill">
+                <span class="badge rounded-pill px-3 py-2 stage-pill" data-stage-pill="10th">
+                    <i class="fa-solid fa-seedling me-1"></i> 10th
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted d-none d-md-inline"></i>
+            <div class="flex-fill">
+                <span class="badge rounded-pill px-3 py-2 stage-pill" data-stage-pill="12th">
+                    <i class="fa-solid fa-book me-1"></i> 12th
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted d-none d-md-inline"></i>
+            <div class="flex-fill">
+                <span class="badge rounded-pill px-3 py-2 stage-pill" data-stage-pill="ug">
+                    <i class="fa-solid fa-graduation-cap me-1"></i> UG
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted d-none d-md-inline"></i>
+            <div class="flex-fill">
+                <span class="badge rounded-pill px-3 py-2 stage-pill" data-stage-pill="pg">
+                    <i class="fa-solid fa-microscope me-1"></i> Master's / Ph.D.
+                </span>
+            </div>
+            <i class="fa-solid fa-chevron-right text-muted d-none d-md-inline"></i>
+            <div class="flex-fill">
+                <span class="badge rounded-pill px-3 py-2 stage-pill" data-stage-pill="job">
+                    <i class="fa-solid fa-briefcase me-1"></i> Job Role
+                </span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Guidance Form Card -->
+    <div class="modern-card p-4 p-md-5 mb-4">
+        <form method="POST" id="guidanceForm">
+            <!-- QUESTION 1: CURRENT STAGE -->
+            <div class="mb-4">
+                <label class="form-label fw-bold fs-5 text-dark mb-2">
+                    <span class="badge bg-primary rounded-circle me-2">1</span> What are you currently studying or looking for?
+                </label>
+                <select name="stage" id="stageSelect" class="form-select form-select-lg rounded-3 border-2" required onchange="updateStageFields()">
+                    <option value="" disabled {% if not selected_stage %}selected{% endif %}>-- Select Your Current Stage --</option>
+                    <option value="10th" {% if selected_stage == '10th' %}selected{% endif %}>Completed 10th — Choosing Stream for 11th & 12th</option>
+                    <option value="12th" {% if selected_stage == '12th' %}selected{% endif %}>Completed 12th — Looking for Undergraduate (UG) Degree</option>
+                    <option value="ug" {% if selected_stage == 'ug' %}selected{% endif %}>Completed UG Degree — Looking for Master's (PG) Program</option>
+                    <option value="pg" {% if selected_stage == 'pg' %}selected{% endif %}>Completed Master's — Planning for Ph.D. & Research</option>
+                    <option value="job" {% if selected_stage == 'job' %}selected{% endif %}>Looking for a Job Role — Match Degree & Interests</option>
+                </select>
+            </div>
+
+            <!-- CONDITIONAL FIELD: 12TH STREAM -->
+            <div class="mb-3 p-3 rounded-3 bg-light border d-none" id="stream12thGroup">
+                <label class="form-label fw-semibold mb-2">
+                    <i class="fa-solid fa-school text-primary me-1"></i> Which stream did you study in 11th & 12th?
+                </label>
+                <select name="stream_12th" class="form-select rounded-3">
+                    <option value="12thpcm">Science — PCM (Physics, Chemistry, Mathematics)</option>
+                    <option value="12thpcb">Science — PCB (Physics, Chemistry, Biology)</option>
+                    <option value="12thcommerce">Commerce (Accountancy, Business Studies, Economics)</option>
+                    <option value="12tharts">Arts / Humanities (History, Pol. Science, Psychology, Sociology)</option>
+                </select>
+            </div>
+
+            <!-- CONDITIONAL FIELD: UG DEGREE -->
+            <div class="mb-3 p-3 rounded-3 bg-light border d-none" id="ugDegreeGroup">
+                <label class="form-label fw-semibold mb-2" id="ugLabel">
+                    <i class="fa-solid fa-graduation-cap text-primary me-1"></i> Which Undergraduate (UG) / Highest Degree did you pursue?
+                </label>
+                <select name="ug_degree" class="form-select rounded-3">
+                    <option value="btech">B.E. / B.Tech (Engineering & Technology)</option>
+                    <option value="bca">BCA / B.Sc. (Computer Science / IT / Data Science)</option>
+                    <option value="bsc_core">B.Sc. (Physics / Chemistry / Mathematics / Pure Sciences)</option>
+                    <option value="medical_bio">MBBS / BDS / B.Pharm / B.Sc. Biotech / Nursing / Allied Health</option>
+                    <option value="bcom_bba">B.Com / BBA / BMS / Economics & Finance</option>
+                    <option value="ba_humanities">B.A. (Humanities, Psychology, Mass Media, Social Sciences)</option>
+                    <option value="law_design">LL.B / B.Des / B.Arch / Hospitality / Diploma</option>
+                </select>
+            </div>
+
+            <!-- CONDITIONAL FIELD: MASTER'S DEGREE -->
+            <div class="mb-4 p-3 rounded-3 bg-light border d-none" id="pgDegreeGroup">
+                <label class="form-label fw-semibold mb-2">
+                    <i class="fa-solid fa-user-graduate text-primary me-1"></i> Which Master's Degree did you complete?
+                </label>
+                <select name="pg_degree" class="form-select rounded-3">
+                    <option value="mtech">M.E. / M.Tech (Engineering & Technology)</option>
+                    <option value="mca_msc">MCA / M.Sc. (Computer Science, Data Science, Pure Sciences)</option>
+                    <option value="mba_mcom">MBA / PGDM / M.Com / M.A. Economics</option>
+                    <option value="md_mpharm">MD / MS / M.Pharm / M.Sc. Biotech & Life Sciences</option>
+                    <option value="ma_llm_mdes">M.A. (Humanities/Psychology) / LL.M / M.Des / M.Arch</option>
+                </select>
+            </div>
+
+            <!-- MULTI-SELECT INTERESTS -->
+            <div class="mb-4 d-none" id="interestsGroup">
+                <label class="form-label fw-bold fs-5 text-dark mb-3">
+                    <span class="badge bg-primary rounded-circle me-2">2</span> Select Your Areas of Interest
+                    <span class="text-muted fw-normal fs-6">(Choose one or more)</span>
+                </label>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intTech">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="tech" id="intTech" checked>
+                            <span><i class="fa-solid fa-laptop-code text-primary me-2"></i>Software, AI, Data Science & Cybersecurity</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intCore">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="core" id="intCore">
+                            <span><i class="fa-solid fa-gears text-secondary me-2"></i>Core Engineering, EV, Robotics & Aerospace</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intMed">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="medical" id="intMed">
+                            <span><i class="fa-solid fa-heart-pulse text-danger me-2"></i>Medicine, Healthcare, Biotech & Life Sciences</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intFin">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="finance" id="intFin">
+                            <span><i class="fa-solid fa-chart-line text-success me-2"></i>Finance, Banking, CA/CFA, FinTech & Economics</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intBus">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="business" id="intBus">
+                            <span><i class="fa-solid fa-rocket text-warning me-2"></i>Business, Startups, Marketing & Management</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intDes">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="design" id="intDes">
+                            <span><i class="fa-solid fa-palette text-info me-2"></i>UI/UX Design, Architecture, Media & Animation</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intLaw">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="law_govt" id="intLaw">
+                            <span><i class="fa-solid fa-scale-balanced text-dark me-2"></i>Law, UPSC Civil Services, Defence & Public Policy</span>
+                        </label>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="interest-option d-flex align-items-center gap-3 p-3 border rounded-3 bg-white w-100 h-100" for="intRes">
+                            <input class="form-check-input m-0 flex-shrink-0" type="checkbox" name="interests" value="research" id="intRes">
+                            <span><i class="fa-solid fa-flask text-primary me-2"></i>Pure Sciences, Psychology, Teaching & R&D</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill py-3 fw-semibold shadow-sm">
+                <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Generate Personalized Career Pathways
+            </button>
+        </form>
+    </div>
+
+    <!-- Recommendation Output -->
+    {% if recommendation %}
+    <div class="modern-card border-success mb-4 shadow-sm overflow-hidden">
+        <div class="p-4 text-white d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: linear-gradient(135deg, #059669, #10B981);">
+            <h4 class="fw-bold mb-0"><i class="fa-solid fa-circle-check me-2"></i>{{ recommendation.title }}</h4>
+            <span class="badge bg-white text-success rounded-pill px-3 py-2 fs-6">{{ recommendation.badge_label }}</span>
+        </div>
+        <div class="p-4 p-md-5">
+            <p class="lead fw-semibold text-dark mb-4">{{ recommendation.summary }}</p>
+
+            <div class="p-3 rounded-3 mb-4 d-flex align-items-start gap-3" style="background: #EFF6FF; border-left: 4px solid #2563EB;">
+                <i class="fa-solid fa-bullseye text-primary fs-4 mt-1"></i>
+                <div>
+                    <strong class="text-primary d-block mb-1">Next Milestones & Entrance Exams</strong>
+                    <span class="text-dark">{{ recommendation.exams }}</span>
+                </div>
+            </div>
+
+            <h5 class="fw-bold text-dark mb-3">
+                <i class="fa-solid fa-map-location-dot text-primary me-2"></i>Recommended Pathways & Options
+                <span class="badge bg-primary-subtle text-primary rounded-pill ms-1">{{ recommendation.paths|length }} Matches</span>
+            </h5>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                {% for path in recommendation.paths %}
+                <div class="col">
+                    <div class="p-3 border rounded-3 bg-light h-100 d-flex align-items-start gap-3">
+                        <span class="badge bg-primary rounded-pill px-2 py-1 mt-1">{{ loop.index }}</span>
+                        <span class="fw-medium text-dark">{{ path }}</span>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<style>
+.stage-pill {
+    background: #F1F5F9;
+    color: #64748B;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+.stage-pill.active-stage {
+    background: #2563EB;
+    color: #FFFFFF;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+.interest-option {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.interest-option:hover {
+    border-color: #2563EB !important;
+    background-color: #EFF6FF !important;
+}
+.interest-option:has(input:checked) {
+    border-color: #2563EB !important;
+    background-color: #EFF6FF !important;
+    box-shadow: 0 4px 12px -4px rgba(37, 99, 235, 0.2);
+}
+</style>
+
+<script>
+function updateStageFields() {
+    const stage = document.getElementById('stageSelect').value;
+    const stream12th = document.getElementById('stream12thGroup');
+    const ugDegree = document.getElementById('ugDegreeGroup');
+    const pgDegree = document.getElementById('pgDegreeGroup');
+    const interests = document.getElementById('interestsGroup');
+    const ugLabel = document.getElementById('ugLabel');
+
+    document.querySelectorAll('.stage-pill').forEach(pill => {
+        if (pill.dataset.stagePill === stage) {
+            pill.classList.add('active-stage');
+        } else {
+            pill.classList.remove('active-stage');
+        }
+    });
+
+    stream12th.classList.add('d-none');
+    ugDegree.classList.add('d-none');
+    pgDegree.classList.add('d-none');
+    interests.classList.add('d-none');
+
+    if (!stage) return;
+
+    interests.classList.remove('d-none');
+
+    if (stage === '12th') {
+        stream12th.classList.remove('d-none');
+    } else if (stage === 'ug') {
+        stream12th.classList.remove('d-none');
+        ugDegree.classList.remove('d-none');
+        ugLabel.innerHTML = '<i class="fa-solid fa-graduation-cap text-primary me-1"></i> Which Undergraduate (UG) Degree did you pursue?';
+    } else if (stage === 'pg') {
+        stream12th.classList.remove('d-none');
+        ugDegree.classList.remove('d-none');
+        pgDegree.classList.remove('d-none');
+        ugLabel.innerHTML = '<i class="fa-solid fa-graduation-cap text-primary me-1"></i> Which Undergraduate (UG) Degree did you complete?';
+    } else if (stage === 'job') {
+        ugDegree.classList.remove('d-none');
+        ugLabel.innerHTML = '<i class="fa-solid fa-graduation-cap text-primary me-1"></i> What is your completed Degree / Qualification?';
+    }
+}
+
+document.addEventListener('DOMContentLoaded', updateStageFields);
+</script>
+{% endblock %}

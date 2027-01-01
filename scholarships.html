@@ -1,0 +1,143 @@
+{% extends "base.html" %}
+{% block title %}Scholarships | Career Guidance Portal{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+    <!-- Gradient Hero Banner -->
+    <div class="rounded-4 p-4 p-md-5 mb-4 text-white shadow-sm" style="background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 60%, #06B6D4 100%);">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+                <span class="badge bg-white bg-opacity-25 rounded-pill px-3 py-2 mb-2">
+                    <i class="fa-solid fa-award me-1 text-warning"></i> Automated Sync
+                </span>
+                <h2 class="fw-bold mb-1">Upcoming Scholarship Alerts</h2>
+                <p class="opacity-75 mb-0">Synced from Government & Private scholarship portals. Expired deadlines are removed automatically.</p>
+            </div>
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <div class="input-group" style="width: 240px;">
+                    <span class="input-group-text bg-white border-0 rounded-start-pill ps-3">
+                        <i class="fa-solid fa-magnifying-glass text-muted"></i>
+                    </span>
+                    <input type="text" id="schSearch" class="form-control border-0 rounded-end-pill py-2" placeholder="Search scholarships..." onkeyup="filterScholarshipTables()">
+                </div>
+                <a href="{{ url_for('sync_scholarships') }}" class="btn btn-light text-primary fw-semibold rounded-pill px-4 py-2 shadow-sm">
+                    <i class="fa-solid fa-rotate me-1"></i> Sync Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Pill Navigation Tabs -->
+    <ul class="nav nav-pills flex-nowrap overflow-auto pb-2 mb-4 gap-2" id="schTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill text-nowrap fw-medium px-3" data-bs-toggle="tab" data-bs-target="#all-sch" type="button" role="tab">
+                <i class="fa-solid fa-layer-group me-1"></i> All Scholarships ({{ scholarships|length }})
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#govt-sch" type="button" role="tab">
+                <i class="fa-solid fa-landmark me-1"></i> Government
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill text-nowrap fw-medium px-3 bg-white border text-dark" data-bs-toggle="tab" data-bs-target="#priv-sch" type="button" role="tab">
+                <i class="fa-solid fa-building-columns me-1"></i> Private
+            </button>
+        </li>
+    </ul>
+
+    <!-- Tab Content -->
+    <div class="tab-content" id="schTabContent">
+        {% for tab_id, cat_name in [('all-sch', 'ALL'), ('govt-sch', 'Government'), ('priv-sch', 'Private')] %}
+        <div class="tab-pane fade {% if loop.first %}show active{% endif %}" id="{{ tab_id }}" role="tabpanel">
+            <div class="exam-table-card shadow-sm">
+                <div class="table-responsive">
+                    <table class="table exam-table align-middle mb-0 sch-filter-table">
+                        <thead>
+                            <tr>
+                                <th>Scholarship / Scheme</th>
+                                <th>Type</th>
+                                <th>Financial Support</th>
+                                <th>Eligibility</th>
+                                <th>Deadline</th>
+                                <th class="text-end">Official Portal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% set ns = namespace(has_rows=false) %}
+                            {% for s in scholarships %}
+                                {% if cat_name == 'ALL' or s.category == cat_name %}
+                                    {% set ns.has_rows = true %}
+                                    <tr>
+                                        <td class="fw-semibold">{{ s.name }}</td>
+                                        <td>
+                                            {% if s.category == 'Government' %}
+                                                <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2">{{ s.category }}</span>
+                                            {% else %}
+                                                <span class="badge bg-warning-subtle text-warning-emphasis rounded-pill px-3 py-2">{{ s.category }}</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>
+                                            <span class="badge bg-primary-subtle text-primary rounded-pill px-3 py-2">{{ s.reward }}</span>
+                                        </td>
+                                        <td class="text-muted small">{{ s.eligibility }}</td>
+                                        <td>
+                                            <span class="deadline-pill">
+                                                <i class="fa-regular fa-clock me-1"></i>{{ s.deadline }}
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            {% if s.official_link %}
+                                                <a href="{{ s.official_link }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 text-nowrap">
+                                                    Apply / Open <i class="fa-solid fa-arrow-up-right-from-square ms-1"></i>
+                                                </a>
+                                            {% else %}
+                                                <span class="text-muted small">N/A</span>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endif %}
+                            {% endfor %}
+                            {% if not ns.has_rows %}
+                            <tr>
+                                <td colspan="6" class="text-center text-muted py-5">
+                                    <i class="fa-regular fa-folder-open fs-2 mb-2 d-block opacity-50"></i>
+                                    No upcoming scholarships in this category yet. Click <strong>Sync Now</strong> to fetch updates.
+                                </td>
+                            </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="mt-4">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-outline-secondary rounded-pill px-4">
+            <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+        </a>
+    </div>
+</div>
+
+<script>
+// Switch pill tab styles cleanly
+document.querySelectorAll('#schTabs button').forEach(btn => {
+    btn.addEventListener('shown.bs.tab', () => {
+        document.querySelectorAll('#schTabs button').forEach(b => {
+            b.classList.add('bg-white', 'border', 'text-dark');
+        });
+        btn.classList.remove('bg-white', 'border', 'text-dark');
+    });
+});
+
+// Live search across scholarship tables
+function filterScholarshipTables() {
+    const query = document.getElementById('schSearch').value.toLowerCase();
+    document.querySelectorAll('.sch-filter-table tbody tr').forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(query) ? '' : 'none';
+    });
+}
+</script>
+{% endblock %}
