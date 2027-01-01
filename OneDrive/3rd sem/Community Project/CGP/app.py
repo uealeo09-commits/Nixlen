@@ -49,7 +49,6 @@ def initial_sync_if_empty():
             safe_run_exam_sync()
         if Scholarship.query.count() == 0:
             safe_run_scholarship_sync()
-            run_scholarship_scrapers(app)
 
 
 with app.app_context():
@@ -618,8 +617,8 @@ def logout():
 
 # --- AUTOMATED BACKGROUND SCHEDULER ---
 scheduler = BackgroundScheduler()
-scheduler.add_job(func=lambda: run_all_scrapers(app), trigger="interval", hours=12)
-scheduler.add_job(func=lambda: run_scholarship_scrapers(app), trigger="interval", hours=12)
+scheduler.add_job(func=safe_run_exam_sync, trigger="interval", hours=12)
+scheduler.add_job(func=safe_run_scholarship_sync, trigger="interval", hours=12)
 scheduler.start()
 
 if __name__ == '__main__':

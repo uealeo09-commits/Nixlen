@@ -86,14 +86,14 @@ MONTH_MAP = {
     "dec": 12, "december": 12,
 }
 
-# Verified active Private scholarships from Buddy4Study & IndiaScholarships (deadlines >= Dec 5, 2026)
+# Verified active Private scholarships from Buddy4Study & IndiaScholarships
 VERIFIED_PRIVATE_SCHOLARSHIPS = [
     {
         "name": "Buddy4Study India Foundation Scholarship 2026-27 (B.Tech / B.E.)",
         "category": "Private",
         "reward": "INR 35,000 to INR 75,000",
         "eligibility": "1st/2nd year B.Tech/B.E. students, >=60% in Class 12, family income <= INR 8 Lakh",
-        "deadline": "31 Dec 2026",
+        "deadline": "Open (2026-27) — Check Portal",
         "official_link": "https://www.buddy4study.com/page/buddy4study-india-foundation-scholarship",
     },
     {
@@ -101,7 +101,7 @@ VERIFIED_PRIVATE_SCHOLARSHIPS = [
         "category": "Private",
         "reward": "Up to 100% Tuition Fee Waiver",
         "eligibility": "Class 12 passed (2026 or earlier) with >=75% marks, family income <= INR 8 Lakh",
-        "deadline": "31 Dec 2026",
+        "deadline": "Open (2026-27) — Check Portal",
         "official_link": "https://www.buddy4study.com/page/buddy4study-college-admission-scholarship",
     },
     {
@@ -109,7 +109,7 @@ VERIFIED_PRIVATE_SCHOLARSHIPS = [
         "category": "Private",
         "reward": "Up to INR 2,00,000 over degree duration",
         "eligibility": "1st-year UG students across streams (Merit-cum-Means + Aptitude Test)",
-        "deadline": "Open (Dec 2026 / Jan 2027)",
+        "deadline": "Open (2026-27)",
         "official_link": "https://www.indiascholarships.in/guides",
     },
     {
@@ -117,7 +117,7 @@ VERIFIED_PRIVATE_SCHOLARSHIPS = [
         "category": "Private",
         "reward": "Full Tuition Fee + Maintenance & Hostel Allowance",
         "eligibility": "Class 12 passed / 1st-year UG students in Arts, Commerce, Science, Engineering & Medical",
-        "deadline": "Open (Dec 2026 / Jan 2027)",
+        "deadline": "Open (2026-27)",
         "official_link": "https://www.indiascholarships.in/guides",
     },
 ]
@@ -297,7 +297,7 @@ def run_scholarship_scrapers(flask_app=None):
                     deadline_str = (
                         max(detected).strftime("%d %b %Y")
                         if detected
-                        else "Open (Dec 2026 / Jan 2027)"
+                        else "Open (2026-27)"
                     )
 
                     full_link = urljoin(base_url, raw_href)

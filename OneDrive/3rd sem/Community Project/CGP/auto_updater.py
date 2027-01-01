@@ -1,4 +1,4 @@
-from datetime import date, datetime
+from datetime import date
 import re
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -35,91 +35,67 @@ BLOCKED_TERMS = [
 ]
 
 MONTH_MAP = {
-    "jan": 1,
-    "january": 1,
-    "feb": 2,
-    "february": 2,
-    "mar": 3,
-    "march": 3,
-    "apr": 4,
-    "april": 4,
+    "jan": 1, "january": 1,
+    "feb": 2, "february": 2,
+    "mar": 3, "march": 3,
+    "apr": 4, "april": 4,
     "may": 5,
-    "jun": 6,
-    "june": 6,
-    "jul": 7,
-    "july": 7,
-    "aug": 8,
-    "august": 8,
-    "sep": 9,
-    "sept": 9,
-    "september": 9,
-    "oct": 10,
-    "october": 10,
-    "nov": 11,
-    "november": 11,
-    "dec": 12,
-    "december": 12,
+    "jun": 6, "june": 6,
+    "jul": 7, "july": 7,
+    "aug": 8, "august": 8,
+    "sep": 9, "sept": 9, "september": 9,
+    "oct": 10, "october": 10,
+    "nov": 11, "november": 11,
+    "dec": 12, "december": 12,
 }
 
 SOURCES = [
     {
-        "url": "https://cetonline.karnataka.gov.in/kea/",
-        "category": "Government",
+        "url": "https://cetonline.karnataka.gov.in/kea/#section-admission",
+        "category": "Engineering",
         "keywords": [
-            "kcet",
-            "pgcet",
-            "dcet",
-            "kea",
-            "fda",
-            "sda",
-            "notification",
-            "recruitment",
-            "exam",
+            "kcet", "ugcet", "pgcet", "dcet", "kea", "neet",
+            "fda", "sda", "admission", "notification", "recruitment", "exam",
         ],
     },
     {
-        "url": "https://nta.ac.in/NoticeBoardArchive",
-        "category": "Aptitude",
+        "url": "https://www.nta.gov.in/exams/",
+        "category": "Engineering",
         "keywords": [
-            "jee",
-            "neet",
-            "cuet",
-            "ugc",
-            "net",
-            "nift",
-            "uceed",
-            "gate",
-            "exam",
-            "registration",
+            "jee", "neet", "cuet", "ugc", "net", "nift", "niftee",
+            "cmat", "gpat", "aissee", "acc", "shreshta", "uceed",
+            "gate", "exam", "registration", "entrance",
         ],
     },
     {
         "url": "https://ssc.gov.in/",
         "category": "Recruitment",
         "keywords": [
-            "cgl",
-            "chsl",
-            "mts",
-            "gd",
-            "je",
-            "recruitment",
-            "examination",
-            "vacancy",
+            "cgl", "chsl", "mts", "gd", "je", "recruitment",
+            "examination", "vacancy",
         ],
     },
     {
         "url": "https://www.comedk.org/",
-        "category": "Private",
+        "category": "Engineering",
         "keywords": [
-            "uget",
-            "uni-gauge",
-            "engineering",
-            "exam",
-            "registration",
-            "notification",
+            "uget", "uni-gauge", "engineering", "exam",
+            "registration", "notification",
         ],
     },
 ]
+
+
+def classify_category(title, default_category):
+    """Automatically assigns category to match portal.db tabs: Engineering, Defence, or Recruitment."""
+    low = title.lower()
+    if any(k in low for k in ["defence", "army", "navy", "air force", "nda", "cds", "afcat", "aissee", "sainik", "acc"]):
+        return "Defence"
+    if any(k in low for k in ["recruitment", "vacancy", "vacancies", "hiring", "fda", "sda", "cgl", "chsl", "mts", "gd", "je "]):
+        return "Recruitment"
+    if any(k in low for k in ["kcet", "ugcet", "pgcet", "dcet", "jee", "comedk", "uget", "gate", "engineering"]):
+        return "Engineering"
+    return default_category
 
 
 def extract_dates(text):
@@ -157,7 +133,7 @@ def extract_dates(text):
             except ValueError:
                 pass
 
-    # 5. Month + Year only (e.g. "Nov 2026" -> treated as last day of that month)
+    # 5. Month + Year only (e.g. "Jan 2027" -> treated as last day of that month)
     if not found_dates:
         for mon, y in re.findall(r"\b([a-z]{3,9})[,\s]+(20\d{2})\b", lower):
             if mon in MONTH_MAP:
@@ -198,7 +174,9 @@ def cleanup_expired_exams():
         db.session.commit()
         print(f"Auto-cleanup: removed {removed} expired or old exam entries.")
 
+
 FACULTYPLUS_URL = "https://www.facultyplus.com/"
+
 
 def sync_facultyplus_recruitments(headers, cutoff):
     """
@@ -207,12 +185,11 @@ def sync_facultyplus_recruitments(headers, cutoff):
     from portal.db once it disappears from the website.
     """
     try:
-        response = requests.get(FACULTYPLUS_URL, headers=headers, timeout=6)
+        response = requests.get(FACULTYPLUS_URL, headers=headers, timeout=15)
         response.raise_for_status()
         soup = BeautifulSoup(response.text, "html.parser")
     except Exception as e:
         print(f"Error scraping {FACULTYPLUS_URL}: {e}")
-        # If the site temporarily times out, DO NOT delete existing records
         return 0, 0
 
     live_links = {}
@@ -226,7 +203,6 @@ def sync_facultyplus_recruitments(headers, cutoff):
         title = " ".join(a_tag.text.split())
         full_url = urljoin(FACULTYPLUS_URL, a_tag["href"])
 
-        # Keep only actual FacultyPlus post links (ignore category/tag/nav pages)
         if "facultyplus.com/" not in full_url:
             continue
         if any(skip in full_url for skip in ["/category/", "/tag/", "/author/", "/page/", "#", "?"]):
@@ -238,15 +214,12 @@ def sync_facultyplus_recruitments(headers, cutoff):
         if not any(kw in title.lower() for kw in keywords):
             continue
 
-        # Truncate to fit Exam.name column (String(150))
         live_links[full_url] = title[:148]
 
-    # Safety check: if we got 0 links (layout change or block), skip deletion
     if not live_links:
         print("FacultyPlus returned 0 links — skipping auto-removal for safety.")
         return 0, 0
 
-    # 1. AUTO-REMOVE notifications that are no longer on facultyplus.com
     removed = 0
     existing_fp = Exam.query.filter(Exam.official_link.like("%facultyplus.com%")).all()
     for row in existing_fp:
@@ -254,7 +227,6 @@ def sync_facultyplus_recruitments(headers, cutoff):
             db.session.delete(row)
             removed += 1
 
-    # 2. AUTO-ADD new notifications found on facultyplus.com
     added = 0
     for url, title in live_links.items():
         if not Exam.query.filter_by(official_link=url).first():
@@ -271,7 +243,6 @@ def sync_facultyplus_recruitments(headers, cutoff):
 
     print(f"FacultyPlus sync: added {added}, removed {removed}.")
     return added, removed
-
 
 
 def run_all_scrapers(flask_app=None):
@@ -293,14 +264,15 @@ def run_all_scrapers(flask_app=None):
         # Step 1: Purge existing expired/old entries first
         cleanup_expired_exams()
 
-        # Step 2: Scrape only upcoming exams, aptitude tests, and recruitments
+        # Step 2: Scrape upcoming exams, engineering/defence notices, and recruitments
         for source in SOURCES:
             base_url = source["url"]
-            category = source["category"]
+            default_category = source["category"]
             keywords = source["keywords"]
 
             try:
-                response = requests.get(base_url, headers=headers, timeout=6)
+                response = requests.get(base_url, headers=headers, timeout=15)
+                response.raise_for_status()
                 soup = BeautifulSoup(response.text, "html.parser")
                 links = soup.find_all("a", href=True)
 
@@ -308,22 +280,23 @@ def run_all_scrapers(flask_app=None):
                     title = " ".join(link.text.split())
                     raw_href = link["href"]
 
-                    if not (15 < len(title) < 140):
+                    if not (10 < len(title) < 148):
                         continue
                     if not any(kw in title.lower() for kw in keywords):
                         continue
                     if not is_upcoming_valid(title, cutoff):
                         continue
 
-                    # Format detected date if present, otherwise mark as Upcoming
                     detected = extract_dates(title)
                     deadline_str = (
                         max(detected).strftime("%d %b %Y")
                         if detected
-                        else "Upcoming (Dec 2026 / 2027)"
+                        else "Upcoming (2027)"
                     )
 
+                    category = classify_category(title, default_category)
                     full_link = urljoin(base_url, raw_href)
+
                     exists = Exam.query.filter_by(name=title).first()
                     if not exists:
                         new_exam = Exam(
